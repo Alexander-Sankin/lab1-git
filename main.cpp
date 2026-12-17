@@ -15,6 +15,11 @@ double speed(double s, double t) {
     return s / t;
 }
 
+// Время движения при пути s и скорости v
+double travelTime(double s, double v) {
+    return s / v;
+}
+
 // ===== Главная функция: меню =====
 
 int main() {
@@ -25,6 +30,7 @@ int main() {
         cout << "\n=== Вариант 21: Равномерное движение ===\n";
         cout << "1. Расстояние (S = v * t)\n";
         cout << "2. Скорость (v = S / t)\n";
+        cout << "3. Время движения (t = S / v)\n";
         cout << "0. Выход\n";
         cout << "Выберите пункт: ";
         cin >> choice;
@@ -48,6 +54,19 @@ int main() {
             }
             else {
                 cout << "Скорость v = " << speed(s, t) << " м/с\n";
+            }
+            break;
+        case 3:
+            cout << "Введите расстояние S (м) и скорость v (м/с): ";
+            cin >> s >> v;
+            if (v == 0) {
+                cout << "Ошибка: скорость не может быть равна нулю (деление на ноль).\n";
+            }
+            else if (s / v < 0) {
+                cout << "Ошибка: расстояние и скорость должны иметь одинаковый знак.\n";
+            }
+            else {
+                cout << "Время t = " << travelTime(s, v) << " с\n";
             }
             break;
         case 0:
