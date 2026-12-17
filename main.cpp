@@ -10,15 +10,21 @@ double distance(double v, double t) {
     return v * t;
 }
 
+// Скорость при пройденном пути s и времени t
+double speed(double s, double t) {
+    return s / t;
+}
+
 // ===== Главная функция: меню =====
 
 int main() {
     int choice;
-    double v, t;
+    double s, v, t;
 
     do {
         cout << "\n=== Вариант 21: Равномерное движение ===\n";
         cout << "1. Расстояние (S = v * t)\n";
+        cout << "2. Скорость (v = S / t)\n";
         cout << "0. Выход\n";
         cout << "Выберите пункт: ";
         cin >> choice;
@@ -27,7 +33,22 @@ int main() {
         case 1:
             cout << "Введите скорость v (м/с) и время t (с): ";
             cin >> v >> t;
-            cout << "Расстояние S = " << distance(v, t) << " м\n";
+            if (t < 0) {
+                cout << "Ошибка: время не может быть отрицательным.\n";
+            }
+            else {
+                cout << "Расстояние S = " << distance(v, t) << " м\n";
+            }
+            break;
+        case 2:
+            cout << "Введите расстояние S (м) и время t (с): ";
+            cin >> s >> t;
+            if (t <= 0) {
+                cout << "Ошибка: время должно быть больше нуля (деление на ноль).\n";
+            }
+            else {
+                cout << "Скорость v = " << speed(s, t) << " м/с\n";
+            }
             break;
         case 0:
             cout << "Работа завершена.\n";
